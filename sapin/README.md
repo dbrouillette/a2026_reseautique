@@ -1,6 +1,6 @@
 # sapin – piloter un ruban de DEL WS2812B depuis un Raspberry Pi
 
-> **Auteur de la bibliothèque `sapin` : Bastien Fortier.**
+> **Auteur de la bibliothèque `sapin` : Bastien Fortier.** Publiée sous la licence [GNU GPL v3 ou ultérieure](libsapin/LICENSE).
 > Ce dossier contient la bibliothèque, sa documentation d'utilisation et des programmes d'exemple pour le cours 420-313-RI.
 
 | Dossier | Contenu |
@@ -130,3 +130,9 @@ Dans [`exemples/`](exemples/) (testés sur un Raspberry Pi 4 avec 240 DEL) :
 python exemples/test_led.py --leds 60
 python exemples/vive_le_vent.py --leds 240 --bpm 120
 ```
+
+## Licence
+
+La bibliothèque `sapin` ([`libsapin/`](libsapin/) et le paquet de [`dist/`](dist/)) est © 2026 Bastien Fortier, distribuée sous la licence **GNU General Public License, version 3 ou ultérieure** (GPL-3.0-or-later). Texte complet : [`libsapin/LICENSE`](libsapin/LICENSE).
+
+En résumé : vous pouvez utiliser, étudier, modifier et redistribuer la bibliothèque. Si vous distribuez une version modifiée, ou un programme qui l'intègre, vous devez le faire sous la même licence et en fournir le code source.

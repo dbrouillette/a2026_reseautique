@@ -5,7 +5,7 @@ Ce dépôt contient les ressources publiques du cours de réseautique.
 | Dossier | Contenu |
 | --- | --- |
 | [`projet-final/`](projet-final/README.md) | Énoncé du projet final « Sapin de Noël » : grille de correction, plan d'adressage, routeur inter-planétaire, exemples de code et filage du ruban de DEL (annexes A à G) |
-| [`sapin/`](sapin/README.md) | Bibliothèque `sapin` de **Bastien Fortier** pour piloter un ruban de DEL WS2812B depuis un Raspberry Pi, avec des programmes d'exemple |
+| [`sapin/`](sapin/README.md) | Bibliothèque `sapin` de **Bastien Fortier** (licence GPL v3 ou ultérieure) pour piloter un ruban de DEL WS2812B depuis un Raspberry Pi, avec des programmes d'exemple |
 
 ## Démarrage rapide (sapin)
 

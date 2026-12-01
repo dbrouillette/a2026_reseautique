@@ -7,6 +7,9 @@ name = "sapin"
 version = "0.1.0"
 requires-python = ">=3.9"
 description = "Commande d'une guirlande WS2812B sur Raspberry Pi"
+authors = [{ name = "Bastien Fortier" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 
 [tool.maturin]
 bindings = "pyo3"

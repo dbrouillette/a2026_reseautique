@@ -38,3 +38,9 @@ returns and after the controller is dropped.
 
 Run `cargo test` for the hardware-independent tests. The TCP guide includes the
 command for testing the optional feature.
+
+## Licence
+
+Copyright (C) 2026 Bastien Fortier
+
+Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la GNU General Public License publiée par la Free Software Foundation, soit la version 3 de la licence, soit (à votre choix) toute version ultérieure. Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE. Voir le fichier [LICENSE](LICENSE) pour le texte complet.

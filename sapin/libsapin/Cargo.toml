@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
 description = "WS2812B light control for Raspberry Pi and networking labs"
+authors = ["Bastien Fortier"]
+license = "GPL-3.0-or-later"
 
 [lib]
 crate-type = ["rlib", "cdylib"]
