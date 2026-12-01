@@ -18,7 +18,7 @@ Vous venez d’être engagé comme expert en réseautique. Votre employeur est u
 
 Votre mandat est de concevoir et de monter son tout nouveau réseau. Ce réseau est réparti entre deux ateliers. L’atelier du pôle Nord fonctionne en IPv4 et héberge les serveurs. L’atelier du pôle Sud fonctionne en IPv6.
 
-Le réseau doit offrir quatre services aux utilisateurs. Le premier est un site web statique qui présente les manuels d’instructions de l’atelier. Ce site répond à une adresse DNS. Le deuxième est un service DNS et DHCP. Le troisième est un service SSH, telnet et FTP pour gérer et transférer des fichiers. Le dernier est un service client-serveur privé, conforme au modèle OSI. Il sert à gérer l’affichage lumineux d’un sapin de Noël connecté.
+Le réseau doit offrir quatre services aux utilisateurs. Le premier est un site web statique qui présente les manuels d’instructions de l’atelier. Ce site répond à l’adresse [www.projet.departement.local](http://www.projet.departement.local). Le deuxième est un service DNS et DHCP, hébergé sur le serveur 10.N.100.30. Le troisième est un service SSH, telnet et FTP pour gérer et transférer des fichiers. Il est offert par le serveur web ([www.projet.departement.local](http://www.projet.departement.local)). Le dernier est un service client-serveur privé, conforme au modèle OSI. Il sert à gérer l’affichage lumineux d’un sapin de Noël connecté. Ce service répond au nom [sapin.departement.local](http://sapin.departement.local).
 
 Les sections et les annexes qui suivent donnent les détails de chaque service. Elles décrivent aussi l’équipement, le plan d’adressage et le raccordement au routeur inter-planétaire. Enfin, elles présentent les critères d’évaluation.
 
