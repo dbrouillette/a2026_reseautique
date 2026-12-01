@@ -1,5 +1,22 @@
 # sapin – piloter un ruban de DEL WS2812B depuis un Raspberry Pi
 
+> **Auteur de la bibliothèque `sapin` : Bastien Fortier.**
+> Ce dossier contient la documentation d'utilisation et des programmes d'exemple pour le cours 420-313-RI.
+>
+> 📦 **Les fichiers de la bibliothèque (paquet `.whl` et code source) seront ajoutés dans ce dossier sous peu.** D'ici là, les exemples nécessitent le paquet `sapin` déjà installé sur le Raspberry Pi du labo.
+
+## Bibliothèque proposée, mais pas obligatoire
+
+`sapin` est la bibliothèque **proposée** pour le projet final. Vous pouvez aussi utiliser une bibliothèque **NeoPixel** (`rpi_ws281x` ou `adafruit-circuitpython-neopixel` en Python, `rpi-ws281x` en Node.js), documentée à l'[annexe E du projet final](../projet-final/annexe-e-neopixel/README.md). Attention : le branchement change.
+
+| | `sapin` (proposée) | NeoPixel |
+| --- | --- | --- |
+| Broche de données | **19** (GPIO10, SPI0 MOSI) | **12** (GPIO18, PWM) |
+| Droits | aucun sudo | sudo requis |
+| Langages | Python | Python, JavaScript |
+
+Comparaison complète : [annexe G, section G.0](../projet-final/annexe-g-filage-sapin/README.md).
+
 `sapin` est une bibliothèque Python (cœur en Rust) qui envoie des trames complètes à un ruban de DEL adressables WS2812B par le bus **SPI0** du Raspberry Pi. Comme elle passe par `/dev/spidev0.0`, **aucun sudo n'est requis**.
 
 ## Branchement
@@ -10,9 +27,9 @@
 | Masse | 6 (ou tout autre GND) | GND | GND du ruban **et** de l'alimentation |
 | 5 V | alimentation externe | – | +5V (le 5 V du Pi suffit seulement pour environ 10 DEL) |
 
-> ⚠️ La broche 12 (GPIO18), utilisée par les tutoriels NeoPixel / rpi_ws281x, **ne fonctionne pas** avec cette bibliothèque.
+> ⚠️ Avec `sapin`, la broche 12 (GPIO18) des tutoriels NeoPixel **ne fonctionne pas** : utilisez la broche 19.
 
-Schéma complet, alimentation et dépannage : [annexe G du projet final](../projet-final/README.md#annexe-g--filage-du-sapin-montage-validé-avec-la-bibliothèque-sapin).
+Schéma complet, alimentation et dépannage : [annexe G du projet final](../projet-final/annexe-g-filage-sapin/README.md).
 
 ## Préparer le Raspberry Pi
 

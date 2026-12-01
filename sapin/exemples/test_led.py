@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test de la barre LED WS2812B du Raspberry Pi « sapin » (bibliothèque sapin, SPI0 MOSI).
+"""Test de la barre LED WS2812B du Raspberry Pi « sapin » (bibliothèque sapin de Bastien Fortier, SPI0 MOSI).
 
 Exécution sur le Pi (aucun sudo requis) :
     ~/exemple-project/.venv/bin/python ~/test_led.py --leds 60
