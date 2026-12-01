@@ -25,7 +25,7 @@ La bibliothèque `sapin` est **proposée** pour ce projet, mais elle n’est pas
 
 | **Fonction** | **Broche physique** | **Nom GPIO** | **Raccord côté ruban** |
 |---|---|---|---|
-| Données | 19 | GPIO10 (SPI0 MOSI) | DIN de la 1re section (via résistance 330 Ω recommandée) |
+| Données | 19 | GPIO10 (SPI0 MOSI) | DIN de la 1re section, via un convertisseur de niveau 3,3 V → 5 V (recommandé par l’auteur) ou une résistance de 330 Ω |
 | Masse | 6 (ou 9, 14, 20, 25, 30, 34, 39) | GND | GND du ruban ET GND de l’alimentation externe (masse commune) |
 | 5 V (optionnel) | 2 ou 4 | 5V | +5V du ruban seulement pour un petit test (≈ 10 DEL max) |
 
@@ -57,7 +57,7 @@ Chaque DEL WS2812B consomme jusqu’à environ 20 mA par couleur (60 mA en blanc
 
 - Activer le SPI dans `/boot/firmware/config.txt` : `dtparam=spi=on` (puis redémarrer).
 - L’utilisateur doit avoir accès à `/dev/spidev0.0` (groupes spi / dialout); aucun sudo n’est alors nécessaire.
-- Limite de la bibliothèque : environ 444 DEL par trame (tampon SPI de 4096 octets, 9 octets par DEL).
+- Limite de la bibliothèque : 433 DEL (trame de 192 octets fixes + 9 octets par DEL, dans un tampon SPI de 4096 octets).
 - Sur un Pi 4, si les couleurs sont erratiques, fixer la fréquence du cœur : ajouter `core_freq_min=500` dans config.txt.
 - Une seule application peut contrôler la guirlande à la fois; une deuxième instance échoue avec l’erreur 98.
 

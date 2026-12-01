@@ -27,7 +27,7 @@ Comparaison complète : [annexe G, section G.0](../projet-final/annexe-g-filage-
 
 | Fonction | Broche physique du Pi | GPIO | Côté ruban |
 | --- | --- | --- | --- |
-| Données | **19** | GPIO10 (SPI0 MOSI) | DIN (résistance 330 Ω recommandée) |
+| Données | **19** | GPIO10 (SPI0 MOSI) | DIN, via un convertisseur de niveau 3,3 V → 5 V (recommandé) ou une résistance de 330 Ω |
 | Masse | 6 (ou tout autre GND) | GND | GND du ruban **et** de l'alimentation |
 | 5 V | alimentation externe | – | +5V (le 5 V du Pi suffit seulement pour environ 10 DEL) |
 
@@ -111,7 +111,7 @@ finally:
 
 - Chaque appel envoie une trame complète, ce qui prend environ 8 ms pour 240 DEL. Changer les 240 DEL une à une prend donc environ 2 s. Privilégiez `tout_allumer` et les effets localisés.
 - Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec `OSError: [Errno 98]` (voir le serveur TCP ci-dessus).
-- Limite : environ 444 DEL par ruban (tampon SPI de 4096 octets, 9 octets par DEL).
+- Limite : 433 DEL par ruban (trame de 192 octets fixes + 9 octets par DEL, tampon SPI de 4096 octets). Voir [`libsapin/docs/python.md`](libsapin/docs/python.md) pour aller au-delà.
 - Si le ruban n'est pas alimenté, aucune erreur n'est signalée, puisque le signal part sans retour.
 
 ## Exemples
