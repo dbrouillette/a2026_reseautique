@@ -1,3 +1,5 @@
+<p align="center"><img src="images/banniere-noel.svg" alt="Joyeux Noël ! Projet final Sapin de Noël" width="900"></p>
+
 # Projet final
 
 420-313-RI – Réseautique - Automne 2026
