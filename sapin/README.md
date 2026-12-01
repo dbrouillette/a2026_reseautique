@@ -3,6 +3,8 @@
 > **Auteur de la bibliothèque `sapin` : Bastien Fortier.** Publiée sous la licence [GNU GPL v3 ou ultérieure](libsapin/LICENSE).
 > Ce dossier contient la bibliothèque, sa documentation d'utilisation et des programmes d'exemple pour le cours 420-313-RI.
 
+> ⚠️ **Avertissement : l'utilisation de cette bibliothèque est à vos risques et périls.** Elle est fournie telle quelle, sans aucune garantie. L'auteur et l'enseignant ne peuvent être tenus responsables des dommages au matériel (Raspberry Pi, ruban de DEL, alimentation), des pertes de données ou de tout autre problème découlant de son utilisation.
+
 | Dossier | Contenu |
 | --- | --- |
 | [`dist/`](dist/) | Paquet Python prêt à installer (`.whl`, Raspberry Pi 64 bits) |
