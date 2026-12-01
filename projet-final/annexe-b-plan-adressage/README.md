@@ -56,6 +56,8 @@ Le routeur inter-planétaire connaît chaque équipe grâce aux routes statiques
 
 #### Configuration du 4850 (CLI Avaya)
 
+À titre informatif, voici la configuration du routeur inter-planétaire (Avaya ERS 4850).
+
 ```
 enable
 configure terminal

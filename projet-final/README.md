@@ -18,7 +18,7 @@ Vous venez d’être engagé comme expert en réseautique. Votre employeur est u
 
 Votre mandat est de concevoir et de monter son tout nouveau réseau. Ce réseau est réparti entre deux ateliers. L’atelier du pôle Nord fonctionne en IPv4 et héberge les serveurs. L’atelier du pôle Sud fonctionne en IPv6.
 
-Le réseau doit offrir quatre services aux utilisateurs. Le premier est un site web statique qui présente les manuels d’instructions de l’atelier. Ce site répond à l’adresse [www.projet.departement.local](http://www.projet.departement.local). Le deuxième est un service DNS et DHCP, hébergé sur le serveur 10.N.100.30. Le troisième est un service SSH, telnet et FTP pour gérer et transférer des fichiers. Il est offert par le serveur web ([www.projet.departement.local](http://www.projet.departement.local)). Le dernier est un service client-serveur privé, conforme au modèle OSI. Il sert à gérer l’affichage lumineux d’un sapin de Noël connecté. Ce service répond au nom [sapin.departement.local](http://sapin.departement.local).
+Le réseau doit offrir quatre services aux utilisateurs. Le premier est un site web statique qui présente les manuels d’instructions de l’atelier. Ce site répond à l’adresse [manuels.atelier.polenord.local](http://manuels.atelier.polenord.local). Le deuxième est un service DNS et DHCP, hébergé sur le serveur 10.N.100.30. Le troisième est un service SSH, telnet et FTP pour gérer et transférer des fichiers. Il est offert par le serveur web ([manuels.atelier.polenord.local](http://manuels.atelier.polenord.local)). Le dernier est un service client-serveur privé, conforme au modèle OSI. Il sert à gérer l’affichage lumineux d’un sapin de Noël connecté. Ce service répond au nom [sapin.atelier.polenord.local](http://sapin.atelier.polenord.local).
 
 Les sections et les annexes qui suivent donnent les détails de chaque service. Elles décrivent aussi l’équipement, le plan d’adressage et le raccordement au routeur inter-planétaire. Enfin, elles présentent les critères d’évaluation.
 
@@ -40,12 +40,11 @@ Votre projet devra être fait en 2 parties.
 - Un document résumant **les tests fonctionnels** permettant de démontrer que votre architecture est fonctionnelle et qu’elle répond aux besoins du devis. (5 points)
 - **Un procédurier** démontrant les configurations nécessaires de votre projet (5 points)
 
-**Mise en place de l’environnement théorique** (15 points):
-
+- **Mise en place de l’environnement théorique** (15 points) :
   - Plan d’adressage des hôtes (2 points)
   - Topologie réseau (2 points)
   - Table de routage appliquée à chacun des routeurs (2 points)
-  - L’ordinateur en provenance du pôle Sud peut accéder au serveur web situé au pôle Nord à partir de l’adresse DNS [www.projet.departement.local](http://www.projet.departement.local) (4 points).
+  - L’ordinateur en provenance du pôle Sud peut accéder au serveur web situé au pôle Nord à partir de l’adresse DNS [manuels.atelier.polenord.local](http://manuels.atelier.polenord.local) (4 points).
   - L’ordinateur en provenance du pôle Sud peut accéder (faire un ping) à l’ordinateur situé au pôle Nord (2 points).
   - L’ordinateur du pôle Nord obtient automatiquement ses configurations réseau d’un service DHCP (3 points).
   - L’ordinateur du pôle Sud obtient son adresse IPv6 du routeur du pôle Sud (3 points bonis).
@@ -53,34 +52,42 @@ Votre projet devra être fait en 2 parties.
   - Plan d’adressage des hôtes du réseau (2 points)
   - Topologie du réseau (2 points)
   - Table de routage appliquée aux routeurs (2 points)
-  - L’ordinateur en provenance du pôle Sud peut accéder au serveur web situé au pôle Nord à partir de l’adresse DNS [www.projet.departement.local](http://www.projet.departement.local) (5 points).
+  - L’ordinateur en provenance du pôle Sud peut accéder au serveur web situé au pôle Nord à partir de l’adresse DNS [manuels.atelier.polenord.local](http://manuels.atelier.polenord.local) (5 points).
   - Le serveur web de l’entreprise permet d’accueillir un service SSH pour le gérer à distance le serveur du sapin de Noël (2 points).
   - Le serveur web de l’entreprise permet de transférer des fichiers de façon sécurisés (2 points).
   - L’attribution automatique des adresses IP est fonctionnelle (3 points)
   - Votre service de gestion du sapin de Noël doit respecter les spécifications suivantes (7 points):
     - Le serveur doit s’exécuter sur le Raspberry Pi relié au sapin. Le client doit permettre à un utilisateur d’envoyer des commandes au sapin à travers le réseau et afficher la réponse du serveur.
-    - Il doit être disponible via une adresse IPv4 située sur le réseau du pôle Nord et répondre au nom de domaine : **sapin.departement.local.**
+    - Il doit être disponible via une adresse IPv4 située sur le réseau du pôle Nord et répondre au nom de domaine : **sapin.atelier.polenord.local.**
     - Il doit implémenter les 7 couches du modèle OSI. C’est à dire :
       - Il doit utiliser la couche physique : en plus du lien réseau, le serveur pilote le ruban de DEL adressables (ex. WS2812B) branché sur les broches GPIO du Raspberry Pi.
       - Il doit passer sur une trame, un paquet et un segment pour la communication entre le client et le serveur.
       - L’équipe choisit elle-même le port de communication de son service ; ce port ne doit pas être un port réservé (plage 0 à 1023).
       - Il doit gérer la session de communication à l’aide d’un mot de passe sécurisé avant de pouvoir envoyer des commandes au sapin.
-      - Couche présentation : votre équipe choisit soit d’implémenter 5 méthodes d’encryption manuelle (par exemple : décalage de César, substitution, Vigenère, transposition, XOR), soit 3 méthodes de compression (par exemple : RLE, dictionnaire, Huffman). Les commandes et les réponses échangées entre le client et le serveur doivent passer par la ou les méthodes choisies. Un exemple d’utilisation en Python et en JavaScript (avec la chaîne « les carottes sont cuites ») est fourni à l’[annexe C](annexe-c-couche-presentation/README.md).
+      - Couche présentation : votre équipe choisit l’une des deux options suivantes. Option 1 : implémenter 2 méthodes d’encryption manuelle, au choix parmi ces 5 : décalage de César, substitution, Vigenère, transposition et XOR. Option 2 : implémenter 3 méthodes de compression (par exemple : RLE, dictionnaire, Huffman). Les commandes et les réponses échangées entre le client et le serveur doivent passer par les méthodes choisies. Un exemple d’utilisation en Python et en JavaScript (avec la chaîne « les carottes sont cuites ») est fourni à l’[annexe C](annexe-c-couche-presentation/README.md).
       - La couche application de votre service doit interpréter les commandes envoyées par le client et les convertir en affichage sur le sapin. Elle doit minimalement gérer les codes suivants pour éviter à l’utilisateur de réécrire les mêmes informations plusieurs fois :
 
-| Code | Effet sur le sapin |
-|---|---|
-| noel | Alterner les DEL en rouge et en vert |
-| arc | Afficher une animation arc-en-ciel |
-| neige | Faire scintiller les DEL en blanc |
-| on / off | Allumer / éteindre le sapin |
-| couleur \[nom\] | Afficher une couleur unie (ex. : couleur bleu) |
+        | **Code** | **Effet sur le sapin** |
+        |---|---|
+        | noel | Alterner les DEL en rouge et en vert |
+        | arc | Afficher une animation arc-en-ciel |
+        | neige | Faire scintiller les DEL en blanc |
+        | on / off | Allumer / éteindre le sapin |
+        | couleur \[nom\] | Afficher une couleur unie (ex. : couleur bleu) |
 
-- Le serveur doit refuser toute commande invalide et retourner au client un message confirmant l’état actuel du sapin (allumé ou éteint, couleur ou animation en cours).
+      - Le serveur doit refuser toute commande invalide et retourner au client un message confirmant l’état actuel du sapin (allumé ou éteint, couleur ou animation en cours).
 
 ## Conception du sapin
 
-Chaque équipe fabrique le sapin qu’elle veut ; aucune impression 3D n’est exigée. Le sapin doit respecter les dimensions maximales suivantes : hauteur maximale de 10 pouces, largeur et profondeur maximales de 10 pouces. Pour garder les choses simples, vous pouvez par exemple prendre une boîte de carton vide et coller la bande de DEL sur sa structure. Un concours du plus beau sapin, voté par les étudiants de troisième année, récompensera le plus réussi (voir la section Points bonis).
+Chaque équipe fabrique le sapin qu’elle veut ; aucune impression 3D n’est exigée. Le sapin doit respecter les dimensions maximales suivantes :
+
+| **Dimension** | **Maximum** |
+|---|---|
+| Hauteur | 10 pouces (25,4 cm) |
+| Largeur | 10 pouces (25,4 cm) |
+| Profondeur | 10 pouces (25,4 cm) |
+
+Pour garder les choses simples, vous pouvez par exemple prendre une boîte de carton vide et coller la bande de DEL sur sa structure. Un concours du plus beau sapin, voté par les étudiants de troisième année, récompensera le plus réussi (voir la section Points bonis).
 
 ## Points bonis – installation et Capture de sapin (CTF)
 
@@ -99,7 +106,7 @@ Une fois la partie pratique approuvée, les équipes peuvent s’affronter dans 
 **Validation et intégrité du concours :**
 
 - Les mots de passe et les ports sont réinitialisés au début de la période supervisée : tout secret partagé à l’avance est sans effet.
-- Chaque capture (ou détection par honeypot) doit être accompagnée du **gabarit de preuve technique fourni**, démontrant comment le flux a été intercepté et déchiffré, et incluant le jeton déposé par l’enseignant sur le sapin.
+- Chaque capture (ou détection par honeypot) doit être accompagnée du **gabarit de preuve technique fourni ([annexe H](annexe-h-gabarit-preuve-ctf/README.md))**, démontrant comment le flux a été intercepté et déchiffré, et incluant le jeton déposé par l’enseignant sur le sapin.
 - Les points ne sont accordés que par l’enseignant, sur preuve ; une seule capture est comptée par paire d’équipes (attaquant → cible).
 - Échanger, vendre ou recevoir du code source ou des mots de passe constitue un manquement à l’intégrité académique et est traité comme tel.
 
@@ -113,8 +120,9 @@ Chaque annexe est dans son propre répertoire :
 |---|---|
 | [Annexe A – Résumé du protocole (modèle OSI)](annexe-a-protocole-osi/README.md) | – |
 | [Annexe B – Plan d’adressage](annexe-b-plan-adressage/README.md) | – |
-| [Annexe C – Exemples de code (couche présentation)](annexe-c-couche-presentation/README.md) | [`presentation.js`](annexe-c-couche-presentation/presentation.js), [`presentation.py`](annexe-c-couche-presentation/presentation.py) |
+| [Annexe C – Exemples de code (couche présentation)](annexe-c-couche-presentation/README.md) | [`encryption_5_methodes.js`](annexe-c-couche-presentation/encryption_5_methodes.js), [`encryption_5_methodes.py`](annexe-c-couche-presentation/encryption_5_methodes.py), [`presentation.js`](annexe-c-couche-presentation/presentation.js), [`presentation.py`](annexe-c-couche-presentation/presentation.py) |
 | [Annexe D – Exemple de client / serveur](annexe-d-client-serveur/README.md) | [`client.js`](annexe-d-client-serveur/client.js), [`client.py`](annexe-d-client-serveur/client.py), [`serveur.js`](annexe-d-client-serveur/serveur.js), [`serveur.py`](annexe-d-client-serveur/serveur.py) |
 | [Annexe E – Alternative NeoPixel (rpi\_ws281x) : branchement et programme](annexe-e-neopixel/README.md) | [`animations.js`](annexe-e-neopixel/animations.js), [`animations.py`](annexe-e-neopixel/animations.py), [`neopixel_clignoter.js`](annexe-e-neopixel/neopixel_clignoter.js), [`neopixel_clignoter.py`](annexe-e-neopixel/neopixel_clignoter.py) |
 | [Annexe F – Sécurité du CTF : honeypot et prise de contrôle](annexe-f-securite-ctf/README.md) | – |
 | [Annexe G – Filage du sapin (montage validé avec la bibliothèque sapin)](annexe-g-filage-sapin/README.md) | [`exemple_sapin.py`](annexe-g-filage-sapin/exemple_sapin.py) |
+| [Annexe H – Gabarit de preuve technique (CTF)](annexe-h-gabarit-preuve-ctf/README.md) | [`gabarit-preuve-ctf.docx`](annexe-h-gabarit-preuve-ctf/gabarit-preuve-ctf.docx), [`gabarit-preuve-ctf.pdf`](annexe-h-gabarit-preuve-ctf/gabarit-preuve-ctf.pdf) |
