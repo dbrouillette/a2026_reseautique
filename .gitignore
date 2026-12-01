@@ -1,0 +1,12 @@
+# Notes de cours : gardées en local seulement (non publiées)
+Introduction/
+Module-*/
+NOTES-DE-COURS.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Rust
+target/

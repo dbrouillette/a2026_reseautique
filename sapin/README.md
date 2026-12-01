@@ -1,0 +1,83 @@
+# sapin – piloter un ruban de DEL WS2812B depuis un Raspberry Pi
+
+`sapin` est une bibliothèque Python (cœur en Rust) qui envoie des trames complètes à un ruban de DEL adressables WS2812B par le bus **SPI0** du Raspberry Pi. Comme elle passe par `/dev/spidev0.0`, **aucun sudo n'est requis**.
+
+## Branchement
+
+| Fonction | Broche physique du Pi | GPIO | Côté ruban |
+| --- | --- | --- | --- |
+| Données | **19** | GPIO10 (SPI0 MOSI) | DIN (résistance 330 Ω recommandée) |
+| Masse | 6 (ou tout autre GND) | GND | GND du ruban **et** de l'alimentation |
+| 5 V | alimentation externe | – | +5V (le 5 V du Pi suffit seulement pour environ 10 DEL) |
+
+> ⚠️ La broche 12 (GPIO18), utilisée par les tutoriels NeoPixel / rpi_ws281x, **ne fonctionne pas** avec cette bibliothèque.
+
+Schéma complet, alimentation et dépannage : [annexe G du projet final](../projet-final/README.md#annexe-g--filage-du-sapin-montage-validé-avec-la-bibliothèque-sapin).
+
+## Préparer le Raspberry Pi
+
+```bash
+# 1. Activer le SPI (puis redémarrer)
+echo "dtparam=spi=on" | sudo tee -a /boot/firmware/config.txt
+sudo reboot
+
+# 2. Donner accès au SPI à votre utilisateur (une seule fois, puis se reconnecter)
+sudo usermod -aG spi,dialout $USER
+```
+
+## Installation
+
+```bash
+python3 -m venv ~/sapin-venv
+~/sapin-venv/bin/pip install <fichier sapin-*.whl>
+```
+
+## Utilisation
+
+```python
+from time import sleep
+from sapin import Guirlande
+
+g = Guirlande(nombre_lumieres=60)          # nombre de DEL du ruban
+try:
+    g.tout_allumer(couleur=(255, 0, 0))    # toute la barre en rouge
+    sleep(1)
+    g.allumer(indice=0, couleur=(0, 255, 0))
+    g.eteindre(indice=0)
+    g.jouer_sequence(etapes=[(i, (0, 0, 120), 20) for i in range(60)])
+finally:
+    g.tout_eteindre()
+```
+
+| Méthode | Effet |
+| --- | --- |
+| `Guirlande(nombre_lumieres)` | Ouvre le ruban (DEL numérotées à partir de 0) |
+| `allumer(indice, couleur)` | Allume une DEL, couleur `(rouge, vert, bleu)` de 0 à 255 |
+| `eteindre(indice)` | Éteint une DEL |
+| `tout_allumer(couleur)` | Toute la barre d'une couleur |
+| `tout_eteindre()` | Éteint toute la barre |
+| `jouer_sequence(etapes)` | Suite de triplets `(indice, couleur_ou_None, durée_ms)` |
+
+### À savoir
+
+- Chaque appel envoie une trame complète, ce qui prend environ 8 ms pour 240 DEL. Changer les 240 DEL une à une prend donc environ 2 s. Privilégiez `tout_allumer` et les effets localisés.
+- Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec `OSError: [Errno 98]`.
+- Limite : environ 444 DEL par ruban (tampon SPI de 4096 octets, 9 octets par DEL).
+- Si le ruban n'est pas alimenté, aucune erreur n'est signalée, puisque le signal part sans retour.
+
+## Exemples
+
+Dans [`exemples/`](exemples/) (testés sur un Raspberry Pi 4 avec 240 DEL) :
+
+| Fichier | Description |
+| --- | --- |
+| `test_led.py` | Test de base : couleurs, une DEL à la fois, chenillard, arc-en-ciel |
+| `test_extremes.py` | Tout allumé / tout éteint à pleine intensité en R, G, B et blanc (`--blanc-max` pour limiter le courant) |
+| `round_robin.py` | Une DEL fait le tour de la barre, nouvelle couleur à chaque tour |
+| `rr.sh` | Démarrer / arrêter `round_robin.py` en arrière-plan (`./rr.sh start\|stop\|restart\|status`) |
+| `vive_le_vent.py` | Petit spectacle de lumières sur le refrain de « Vive le vent » (`--bpm`, `--tours`, `--lum`) |
+
+```bash
+python exemples/test_led.py --leds 60
+python exemples/vive_le_vent.py --leds 240 --bpm 120
+```
