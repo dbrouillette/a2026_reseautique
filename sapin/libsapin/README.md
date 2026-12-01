@@ -1,0 +1,40 @@
+# libsapin
+
+Rust starter library for controlling WS2812B lights from a Raspberry Pi. It sends
+complete strip frames on SPI0 MOSI. The optional TCP feature lets students drive
+the same strip from a network client.
+
+- [Installation et interface Python](docs/python.md)
+- [TCP framing and classroom build instructions](docs/tcp.md)
+
+## Rust quick start
+
+Enable SPI on Raspberry Pi OS, then run `cargo build`. The
+[hardware guide](docs/python.md#branchement-et-installation) shows the wiring.
+Use one controller for the strip. Indices start at zero, and colors are
+`[red, green, blue]` with each channel in `0..=255`.
+
+```rust
+use libsapin::{LightStrip, Step};
+
+fn main() -> Result<(), libsapin::Error> {
+    let strip = LightStrip::new(8)?;
+    strip.turn_on(0, [32, 0, 0])?;
+    strip.turn_off(0)?;
+    strip.turn_all_on([0, 0, 16])?;
+    strip.turn_all_off()?;
+    strip.play_sequence(vec![
+        Step { index: 2, color: Some([32, 0, 0]), delay_ms: 200 },
+        Step { index: 2, color: None, delay_ms: 0 },
+    ])?;
+    Ok(())
+}
+```
+
+A sequence waits through its final step. A valid concurrent command interrupts
+it and acts on the current light state. The interrupted call returns
+`Error::SequenceInterrupted`. The last displayed state persists after the call
+returns and after the controller is dropped.
+
+Run `cargo test` for the hardware-independent tests. The TCP guide includes the
+command for testing the optional feature.

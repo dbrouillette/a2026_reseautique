@@ -2,7 +2,7 @@
 
 Serveur et client minimaux. Le port 4321 est utilisé ici à titre d’exemple : votre équipe choisit son propre port (non réservé). Le serveur demande un mot de passe (couche session), déchiffre le message (couche présentation) puis interprète la commande (couche application). Les sockets correspondent à la couche transport.
 
-### C.1 – Serveur en Python
+### D.1 – Serveur en Python
 Fichier : [`serveur.py`](serveur.py)
 
 ```python
@@ -35,7 +35,7 @@ while True:
         conn.sendall(f"Sapin : {commande} applique\n".encode())
 ```
 
-### C.2 – Client en Python
+### D.2 – Client en Python
 Fichier : [`client.py`](client.py)
 
 ```python
@@ -58,7 +58,7 @@ print(s.recv(1024).decode())
 s.close()
 ```
 
-### C.3 – Serveur en JavaScript (Node.js)
+### D.3 – Serveur en JavaScript (Node.js)
 Fichier : [`serveur.js`](serveur.js)
 
 ```javascript
@@ -88,7 +88,7 @@ net.createServer(socket => {
 }).listen(PORT, () => console.log('Serveur sur le port', PORT));
 ```
 
-### C.4 – Client en JavaScript (Node.js)
+### D.4 – Client en JavaScript (Node.js)
 Fichier : [`client.js`](client.js)
 
 ```javascript

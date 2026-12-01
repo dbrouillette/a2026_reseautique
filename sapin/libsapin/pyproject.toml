@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "sapin"
+version = "0.1.0"
+requires-python = ">=3.9"
+description = "Commande d'une guirlande WS2812B sur Raspberry Pi"
+
+[tool.maturin]
+bindings = "pyo3"
+features = ["python", "tcp-server"]
+module-name = "sapin"

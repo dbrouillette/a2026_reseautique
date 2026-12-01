@@ -2,7 +2,7 @@
 
 Ces exemples sont fournis pour vous faire gagner du temps. La couche présentation est illustrée avec un chiffre de César (encryption) et un RLE (compression) sur la chaîne « les carottes sont cuites ». Adaptez-les à vos 5 méthodes d’encryption ou à vos 3 méthodes de compression.
 
-### B.1 – Couche présentation en Python
+### C.1 – Couche présentation en Python
 Fichier : [`presentation.py`](presentation.py)
 
 ```python
@@ -36,7 +36,7 @@ def rle(texte):
 print(rle(message))                # les car o t2es sont cuites
 ```
 
-### B.2 – Couche présentation en JavaScript
+### C.2 – Couche présentation en JavaScript
 Fichier : [`presentation.js`](presentation.js)
 
 ```javascript

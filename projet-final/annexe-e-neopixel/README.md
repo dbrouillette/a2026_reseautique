@@ -1,6 +1,6 @@
-# Annexe E – Ruban de DEL : branchement et programme
+# Annexe E – Alternative NeoPixel (rpi\_ws281x) : branchement et programme
 
-Le sapin utilise un ruban de DEL adressables WS2812B (NeoPixel) piloté par le Raspberry Pi. Le signal de données part de la broche GPIO18 (broche physique 12) vers l’entrée DIN du ruban.
+Cette annexe présente l’alternative NeoPixel à la bibliothèque sapin proposée. Avec une bibliothèque NeoPixel (rpi\_ws281x), le signal de données part de la **broche GPIO18 (broche physique 12)** vers l’entrée DIN du ruban. Si vous utilisez la bibliothèque sapin, suivez plutôt l’annexe G : **le fil de données va alors sur la broche 19.**
 
 ### E.1 – Schéma de branchement
 

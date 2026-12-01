@@ -1,9 +1,13 @@
 # sapin – piloter un ruban de DEL WS2812B depuis un Raspberry Pi
 
 > **Auteur de la bibliothèque `sapin` : Bastien Fortier.**
-> Ce dossier contient la documentation d'utilisation et des programmes d'exemple pour le cours 420-313-RI.
->
-> 📦 **Les fichiers de la bibliothèque (paquet `.whl` et code source) seront ajoutés dans ce dossier sous peu.** D'ici là, les exemples nécessitent le paquet `sapin` déjà installé sur le Raspberry Pi du labo.
+> Ce dossier contient la bibliothèque, sa documentation d'utilisation et des programmes d'exemple pour le cours 420-313-RI.
+
+| Dossier | Contenu |
+| --- | --- |
+| [`dist/`](dist/) | Paquet Python prêt à installer (`.whl`, Raspberry Pi 64 bits) |
+| [`libsapin/`](libsapin/) | Code source de la bibliothèque (Rust + liaison Python) |
+| [`exemples/`](exemples/) | Programmes d'exemple testés sur un Raspberry Pi 4 |
 
 ## Bibliothèque proposée, mais pas obligatoire
 
@@ -44,10 +48,38 @@ sudo usermod -aG spi,dialout $USER
 
 ## Installation
 
+### Option 1 : paquet prêt à installer (recommandé)
+
+Le paquet de [`dist/`](dist/) fonctionne sur un Raspberry Pi avec un système **64 bits** (aarch64) et Python 3.9 ou plus récent.
+
 ```bash
+git clone https://github.com/dbrouillette/a2026_reseautique.git
+cd a2026_reseautique/sapin
 python3 -m venv ~/sapin-venv
-~/sapin-venv/bin/pip install <fichier sapin-*.whl>
+~/sapin-venv/bin/pip install dist/sapin-0.1.0-cp39-abi3-manylinux_2_34_aarch64.whl
+~/sapin-venv/bin/python exemples/test_led.py --leds 60
 ```
+
+### Option 2 : compiler à partir des sources
+
+Il faut Rust 1.88 ou plus récent ([rustup.rs](https://rustup.rs)) et `maturin`.
+
+```bash
+cd a2026_reseautique/sapin/libsapin
+python3 -m venv .venv
+.venv/bin/pip install maturin
+.venv/bin/maturin build --release      # crée le .whl dans target/wheels/
+~/sapin-venv/bin/pip install target/wheels/sapin-*.whl
+```
+
+Les tests indépendants du matériel se lancent avec `cargo test`.
+
+### Serveur TCP intégré (port 4242)
+
+Le paquet est compilé avec l'option `tcp-server` (voir `pyproject.toml`). Chaque `Guirlande(...)` démarre donc aussi un **serveur TCP sur le port 4242**, qui permet de piloter le ruban à distance (protocole dans [`libsapin/src/tcp.rs`](libsapin/src/tcp.rs)). Conséquences :
+
+- une deuxième application qui ouvre la guirlande échoue avec `OSError: [Errno 98]` (port déjà utilisé) ;
+- pour une version sans serveur réseau, retirez `"tcp-server"` de la ligne `features` de `pyproject.toml`, puis recompilez (option 2).
 
 ## Utilisation
 
@@ -78,7 +110,7 @@ finally:
 ### À savoir
 
 - Chaque appel envoie une trame complète, ce qui prend environ 8 ms pour 240 DEL. Changer les 240 DEL une à une prend donc environ 2 s. Privilégiez `tout_allumer` et les effets localisés.
-- Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec `OSError: [Errno 98]`.
+- Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec `OSError: [Errno 98]` (voir le serveur TCP ci-dessus).
 - Limite : environ 444 DEL par ruban (tampon SPI de 4096 octets, 9 octets par DEL).
 - Si le ruban n'est pas alimenté, aucune erreur n'est signalée, puisque le signal part sans retour.
 
