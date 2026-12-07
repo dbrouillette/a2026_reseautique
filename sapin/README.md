@@ -76,13 +76,6 @@ python3 -m venv .venv
 
 Les tests indépendants du matériel se lancent avec `cargo test`.
 
-### Serveur TCP intégré (port 4242)
-
-Le paquet est compilé avec l'option `tcp-server` (voir `pyproject.toml`). Chaque `Guirlande(...)` démarre donc aussi un **serveur TCP sur le port 4242**, qui permet de piloter le ruban à distance (protocole dans [`libsapin/src/tcp.rs`](libsapin/src/tcp.rs)). Conséquences :
-
-- une deuxième application qui ouvre la guirlande échoue avec `OSError: [Errno 98]` (port déjà utilisé) ;
-- pour une version sans serveur réseau, retirez `"tcp-server"` de la ligne `features` de `pyproject.toml`, puis recompilez (option 2).
-
 ## Utilisation
 
 ```python
@@ -112,7 +105,7 @@ finally:
 ### À savoir
 
 - Chaque appel envoie une trame complète, ce qui prend environ 8 ms pour 240 DEL. Changer les 240 DEL une à une prend donc environ 2 s. Privilégiez `tout_allumer` et les effets localisés.
-- Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec `OSError: [Errno 98]` (voir le serveur TCP ci-dessus).
+- Une seule application peut contrôler le ruban à la fois. Une deuxième instance échoue avec une `OSError` : arrêtez la première avant d'en lancer une autre.
 - Limite : 433 DEL par ruban (trame de 192 octets fixes + 9 octets par DEL, tampon SPI de 4096 octets). Voir [`libsapin/docs/python.md`](libsapin/docs/python.md) pour aller au-delà.
 - Si le ruban n'est pas alimenté, aucune erreur n'est signalée, puisque le signal part sans retour.
 

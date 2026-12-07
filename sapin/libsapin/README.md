@@ -3,11 +3,9 @@
 > ⚠️ **Avertissement : l'utilisation de cette bibliothèque est à vos risques et périls.** Elle est fournie telle quelle, sans aucune garantie. L'auteur et l'enseignant ne peuvent être tenus responsables des dommages au matériel (Raspberry Pi, ruban de DEL, alimentation), des pertes de données ou de tout autre problème découlant de son utilisation.
 
 Rust starter library for controlling WS2812B lights from a Raspberry Pi. It sends
-complete strip frames on SPI0 MOSI. The optional TCP feature lets students drive
-the same strip from a network client.
+complete strip frames on SPI0 MOSI.
 
 - [Installation et interface Python](docs/python.md)
-- [TCP framing and classroom build instructions](docs/tcp.md)
 
 ## Rust quick start
 
@@ -38,8 +36,7 @@ it and acts on the current light state. The interrupted call returns
 `Error::SequenceInterrupted`. The last displayed state persists after the call
 returns and after the controller is dropped.
 
-Run `cargo test` for the hardware-independent tests. The TCP guide includes the
-command for testing the optional feature.
+Run `cargo test` for the hardware-independent tests.
 
 ## Licence
 
