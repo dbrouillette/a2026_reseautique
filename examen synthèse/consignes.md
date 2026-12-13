@@ -24,11 +24,11 @@ L'examen comporte **deux parties**, faites pendant la même séance.
 | **1. Théorique** | Questionnaire Moodle | Envoyé dans Moodle avant la fin du temps | 68 points, **16 %** de la note finale |
 | **2. Pratique** | Packet Tracer | Fichier `.pkt` déposé dans Moodle | 40 points, **24 %** de la note finale |
 
-> ⏰ Les 3 heures couvrent **les deux parties** : à toi de répartir ton temps. La partie pratique vaut **plus** que la théorie (24 % contre 16 %) : garde-lui au moins la moitié du temps.
+> Les 3 heures couvrent **les deux parties** : à toi de répartir ton temps. La partie pratique vaut **plus** que la théorie (24 % contre 16 %) : garde-lui au moins la moitié du temps.
 
-> 🔐 **C'est ta responsabilité** de t'assurer, **avant l'examen**, que tu es capable de te connecter à **Cisco Netacad** (pour ouvrir Packet Tracer) et à **Moodle**. **Aucun temps supplémentaire** ne sera accordé pendant l'examen pour régler un problème de connexion.
+> **C'est ta responsabilité** de t'assurer, **avant l'examen**, que tu es capable de te connecter à **Cisco Netacad** (pour ouvrir Packet Tracer) et à **Moodle**. **Aucun temps supplémentaire** ne sera accordé pendant l'examen pour régler un problème de connexion.
 
-## 2. Ce qui est permis ✅
+## 2. Ce qui est permis
 
 - **L'ordinateur du local**, où Packet Tracer est déjà installé. Les ordinateurs personnels ne sont pas permis.
 - Moodle, **seulement** pour faire le questionnaire et déposer ton fichier, et Cisco Netacad, **seulement** pour ouvrir Packet Tracer.
@@ -36,7 +36,7 @@ L'examen comporte **deux parties**, faites pendant la même séance.
 - Ton **rapport du projet final**, imprimé.
 - Jusqu'à **5 feuilles de notes manuscrites**, recto verso, de format lettre (8 ½ × 11 po).
 
-## 3. Ce qui est interdit ❌
+## 3. Ce qui est interdit
 
 - **Toute intelligence artificielle générative** (ChatGPT, Gemini, Claude, Copilot, etc.) : **note de zéro**.
 - Internet, sauf Moodle et la connexion à Cisco Netacad nécessaire pour ouvrir Packet Tracer.
@@ -46,9 +46,9 @@ L'examen comporte **deux parties**, faites pendant la même séance.
 - Les cartons aide-mémoire (genre « cartons Dollarama ») : **pas permis cette fois**, seulement les feuilles de format lettre.
 - Les notes tapées à l'ordinateur puis imprimées : les 5 feuilles de notes doivent être **écrites à la main**.
 
-> 📱 **En arrivant**, dépose ton cellulaire (éteint ou en mode silencieux) sur la **table prévue à l'avant de la classe**. Tu le récupères en sortant.
+> **En arrivant**, dépose ton cellulaire (éteint ou en mode silencieux) sur la **table prévue à l'avant de la classe**. Tu le récupères en sortant.
 
-> ⚠️ Aucun retard n'est permis, et un travail non remis dans les délais vaut **0**.
+> Aucun retard n'est permis, et un travail non remis dans les délais vaut **0**.
 
 ## 4. Partie 1 – Théorique (Moodle)
 
@@ -59,11 +59,11 @@ Le questionnaire Moodle peut contenir les types de questions suivants :
 - réponses courtes et phrases à trous;
 - questions à développement (justifier, comparer, donner un exemple).
 
-> 📌 Certaines questions sont **pigées dans le test de révision CCNA1** du cours sur Moodle. C'est la meilleure façon de te préparer : refais-le autant de fois que tu veux.
+> Certaines questions sont **pigées dans le test de révision CCNA1** du cours sur Moodle. C'est la meilleure façon de te préparer : refais-le autant de fois que tu veux.
 
 ### Matière à réviser
 
-> 📚 L'examen porte sur les **chapitres 1 à 17** du cours CCNA1 (Cisco Netacad), **en excluant les chapitres 2, 10 et 16**. Concrètement : les chapitres 1, 3 à 9, 11 à 15 et 17.
+> L'examen porte sur les **chapitres 1 à 17** du cours CCNA1 (Cisco Netacad), **en excluant les chapitres 2, 10 et 16**. Concrètement : les chapitres 1, 3 à 9, 11 à 15 et 17.
 
 - **Modèles OSI et TCP/IP** : les couches, leur rôle, la correspondance entre les deux modèles.
 - **Protocoles** : IP, TCP vs UDP, ARP, DNS, ICMP, DHCP, HTTP, FTP; à quelle couche ils travaillent et comment ils interagissent.
@@ -97,7 +97,7 @@ Tu reçois un mandat : relier les réseaux d'une entreprise et **prouver dans Pa
 | Services | Serveur web et DNS fonctionnels |
 | Tests de connectivité | Chaque réseau joint les autres et le serveur web, par IP et par nom |
 
-> 💡 Un réseau qui **fonctionne** vaut beaucoup de points : teste au fur et à mesure (`ping` après chaque étape) plutôt que tout à la fin.
+> Un réseau qui **fonctionne** vaut beaucoup de points : teste au fur et à mesure (`ping` après chaque étape) plutôt que tout à la fin.
 
 ### Remise
 
@@ -105,7 +105,7 @@ Tu reçois un mandat : relier les réseaux d'une entreprise et **prouver dans Pa
 2. Dépose-le dans la remise Moodle de l'examen **avant la fin du temps**.
 3. Vérifie que le dépôt est bien terminé (le fichier apparaît dans la remise).
 
-> ⚠️ Enregistre souvent (`Ctrl+S`) : Packet Tracer peut planter.
+> Enregistre souvent (`Ctrl+S`) : Packet Tracer peut planter.
 
 ## 6. Pour te préparer
 
@@ -133,4 +133,4 @@ ip dhcp pool <nom>
 
 - [ ] Vérifier que tu peux te connecter à **Cisco Netacad** et à **Moodle**, et connaître tes **identifiants du cégep** pour ouvrir une session sur l'ordinateur du local. Le cellulaire sera à l'avant : pas de double authentification de dernière minute! Aucun temps supplémentaire ne sera accordé pour un problème de connexion.
 
-**Bonne chance!** 🍀
+**Bonne chance!**
