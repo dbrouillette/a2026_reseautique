@@ -2,6 +2,9 @@
 
 Cette annexe présente l’alternative NeoPixel à la bibliothèque sapin proposée. Avec une bibliothèque NeoPixel (rpi\_ws281x), le signal de données part de la **broche GPIO18 (broche physique 12)** vers l’entrée DIN du ruban. Si vous utilisez la bibliothèque sapin, suivez plutôt l’annexe G : **le fil de données va alors sur la broche 19.**
 
+> [!CAUTION]
+> **NE JAMAIS brancher les broches GPIO du Raspberry Pi avec des pinces crocodiles.** Elles glissent facilement et peuvent toucher deux broches voisines (par exemple le 5 V et une broche GPIO de 3,3 V) : cela augmente considérablement les chances de faire sauter le Raspberry Pi. Utilisez des fils Dupont femelles enfichés directement sur les broches.
+
 ### E.1 – Schéma de branchement
 
 ![Picture 1428401309](images/figure-3.png)

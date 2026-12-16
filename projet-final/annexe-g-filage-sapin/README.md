@@ -2,6 +2,9 @@
 
 Cette annexe décrit le montage qui a été testé et validé le 1er décembre 2026 : Raspberry Pi 4 (Ubuntu), 240 DEL WS2812B réparties en deux sections chaînées (180 + 60), pilotées par la bibliothèque `sapin`, développée par **Bastien Fortier**. Cette bibliothèque envoie les données par le bus SPI : le fil de données va donc sur la **broche physique 19 (GPIO10 – SPI0 MOSI)**, et aucun sudo n’est requis.
 
+> [!CAUTION]
+> **NE JAMAIS brancher les broches GPIO du Raspberry Pi avec des pinces crocodiles.** Elles glissent facilement et peuvent toucher deux broches voisines (par exemple le 5 V et une broche GPIO de 3,3 V) : cela augmente considérablement les chances de faire sauter le Raspberry Pi. Utilisez des fils Dupont femelles enfichés directement sur les broches.
+
 ### G.0 – Bibliothèque proposée et alternative NeoPixel
 
 La bibliothèque `sapin` est **proposée** pour ce projet, mais elle n’est pas obligatoire. Les équipes peuvent aussi utiliser une bibliothèque NeoPixel, par exemple `rpi_ws281x` (Python, voir l’annexe E), `adafruit-circuitpython-neopixel` (Python) ou `rpi-ws281x` (Node.js, voir l’annexe E). Le choix de la bibliothèque change la broche de données à utiliser :

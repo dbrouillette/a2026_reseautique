@@ -83,6 +83,9 @@ Votre projet devra être fait en 2 parties.
 
 ## Conception du sapin
 
+> [!CAUTION]
+> **NE JAMAIS brancher les broches GPIO du Raspberry Pi avec des pinces crocodiles.** Elles glissent facilement et peuvent toucher deux broches voisines (par exemple le 5 V et une broche GPIO de 3,3 V) : cela augmente considérablement les chances de faire sauter le Raspberry Pi. Utilisez des fils Dupont femelles enfichés directement sur les broches.
+
 Chaque équipe fabrique le sapin qu’elle veut ; aucune impression 3D n’est exigée. Le sapin doit respecter les dimensions maximales suivantes :
 
 | **Dimension** | **Maximum** |
