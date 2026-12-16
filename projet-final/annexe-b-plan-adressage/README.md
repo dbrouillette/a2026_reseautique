@@ -1,12 +1,14 @@
 # Annexe B – Plan d’adressage
 
-N représente votre numéro d’équipe (de 1 à 9). Toutes les adresses dépendent de N : remplacez N par votre numéro partout dans le plan et dans les commandes.
+N représente votre numéro d’équipe (de 1 à 20). Toutes les adresses dépendent de N : remplacez N par votre numéro partout dans le plan et dans les commandes.
 
 Pour éviter les collisions entre les équipes, chaque équipe utilise le 3e octet .100 pour l’atelier du pôle Nord et .200 pour l’atelier du pôle Sud ; le numéro d’équipe N occupe le 2e octet.
 
 Un seul routeur par équipe est branché sur le routeur inter-planétaire : le routeur du pôle Nord (Router0), situé dans l’atelier du pôle Nord. L’atelier du pôle Sud rejoint le routeur inter-planétaire en passant par le lien UTP interne, puis par le routeur du pôle Nord.
 
 **Exemple pour l’équipe 3 :** 10.N.100.0 devient 10.3.100.0 ; 2001:DB8:ACAD:N2:: devient 2001:DB8:ACAD:32:: ; 172.31.0.N devient 172.31.0.3.
+
+**Exemple pour l’équipe 12 (numéro à deux chiffres) :** 10.N.100.0 devient 10.12.100.0 ; 2001:DB8:ACAD:N2:: devient 2001:DB8:ACAD:122:: ; 172.31.0.N devient 172.31.0.12.
 
 ### Les réseaux de l’équipe N
 
@@ -34,7 +36,7 @@ Un seul routeur par équipe est branché sur le routeur inter-planétaire : le r
 | Switch0 / Switch1 | gestion | 10.N.100.2 / 10.N.200.2 | /24 | — | 10.N.100.1 |
 | Avaya 4850 (inter-planétaire) | VLAN 100 | 172.31.0.254 | /24 | — | — |
 
-### Récapitulatif des réseaux par équipe (1 à 9)
+### Récapitulatif des réseaux par équipe (1 à 20)
 
 | **Équipe N** | **Pôle Nord IPv4** | **Pôle Sud IPv4** | **Pôle Sud IPv6** | **Lien UTP** | **Vers 4850** |
 |---|---|---|---|---|---|
@@ -47,6 +49,17 @@ Un seul routeur par équipe est branché sur le routeur inter-planétaire : le r
 | 7 | 10.7.100.0 /24 | 10.7.200.0 /24 | 2001:DB8:ACAD:72::/64 | 10.7.0.0 /30 | 172.31.0.7 |
 | 8 | 10.8.100.0 /24 | 10.8.200.0 /24 | 2001:DB8:ACAD:82::/64 | 10.8.0.0 /30 | 172.31.0.8 |
 | 9 | 10.9.100.0 /24 | 10.9.200.0 /24 | 2001:DB8:ACAD:92::/64 | 10.9.0.0 /30 | 172.31.0.9 |
+| 10 | 10.10.100.0 /24 | 10.10.200.0 /24 | 2001:DB8:ACAD:102::/64 | 10.10.0.0 /30 | 172.31.0.10 |
+| 11 | 10.11.100.0 /24 | 10.11.200.0 /24 | 2001:DB8:ACAD:112::/64 | 10.11.0.0 /30 | 172.31.0.11 |
+| 12 | 10.12.100.0 /24 | 10.12.200.0 /24 | 2001:DB8:ACAD:122::/64 | 10.12.0.0 /30 | 172.31.0.12 |
+| 13 | 10.13.100.0 /24 | 10.13.200.0 /24 | 2001:DB8:ACAD:132::/64 | 10.13.0.0 /30 | 172.31.0.13 |
+| 14 | 10.14.100.0 /24 | 10.14.200.0 /24 | 2001:DB8:ACAD:142::/64 | 10.14.0.0 /30 | 172.31.0.14 |
+| 15 | 10.15.100.0 /24 | 10.15.200.0 /24 | 2001:DB8:ACAD:152::/64 | 10.15.0.0 /30 | 172.31.0.15 |
+| 16 | 10.16.100.0 /24 | 10.16.200.0 /24 | 2001:DB8:ACAD:162::/64 | 10.16.0.0 /30 | 172.31.0.16 |
+| 17 | 10.17.100.0 /24 | 10.17.200.0 /24 | 2001:DB8:ACAD:172::/64 | 10.17.0.0 /30 | 172.31.0.17 |
+| 18 | 10.18.100.0 /24 | 10.18.200.0 /24 | 2001:DB8:ACAD:182::/64 | 10.18.0.0 /30 | 172.31.0.18 |
+| 19 | 10.19.100.0 /24 | 10.19.200.0 /24 | 2001:DB8:ACAD:192::/64 | 10.19.0.0 /30 | 172.31.0.19 |
+| 20 | 10.20.100.0 /24 | 10.20.200.0 /24 | 2001:DB8:ACAD:202::/64 | 10.20.0.0 /30 | 172.31.0.20 |
 
 ### Le routeur inter-planétaire (Avaya ERS 4850)
 
@@ -63,7 +76,7 @@ enable
 configure terminal
 ip routing
 vlan create 100 type port
-vlan members add 100 1-9
+vlan members add 100 1-20
 interface vlan 100
  ip address 172.31.0.254 255.255.255.0
  exit
@@ -90,6 +103,28 @@ ip route 10.8.100.0 255.255.255.0 172.31.0.8 1
 ip route 10.8.200.0 255.255.255.0 172.31.0.8 1
 ip route 10.9.100.0 255.255.255.0 172.31.0.9 1
 ip route 10.9.200.0 255.255.255.0 172.31.0.9 1
+ip route 10.10.100.0 255.255.255.0 172.31.0.10 1
+ip route 10.10.200.0 255.255.255.0 172.31.0.10 1
+ip route 10.11.100.0 255.255.255.0 172.31.0.11 1
+ip route 10.11.200.0 255.255.255.0 172.31.0.11 1
+ip route 10.12.100.0 255.255.255.0 172.31.0.12 1
+ip route 10.12.200.0 255.255.255.0 172.31.0.12 1
+ip route 10.13.100.0 255.255.255.0 172.31.0.13 1
+ip route 10.13.200.0 255.255.255.0 172.31.0.13 1
+ip route 10.14.100.0 255.255.255.0 172.31.0.14 1
+ip route 10.14.200.0 255.255.255.0 172.31.0.14 1
+ip route 10.15.100.0 255.255.255.0 172.31.0.15 1
+ip route 10.15.200.0 255.255.255.0 172.31.0.15 1
+ip route 10.16.100.0 255.255.255.0 172.31.0.16 1
+ip route 10.16.200.0 255.255.255.0 172.31.0.16 1
+ip route 10.17.100.0 255.255.255.0 172.31.0.17 1
+ip route 10.17.200.0 255.255.255.0 172.31.0.17 1
+ip route 10.18.100.0 255.255.255.0 172.31.0.18 1
+ip route 10.18.200.0 255.255.255.0 172.31.0.18 1
+ip route 10.19.100.0 255.255.255.0 172.31.0.19 1
+ip route 10.19.200.0 255.255.255.0 172.31.0.19 1
+ip route 10.20.100.0 255.255.255.0 172.31.0.20 1
+ip route 10.20.200.0 255.255.255.0 172.31.0.20 1
 ```
 
 #### Côté de chaque équipe (routeurs Cisco de bordure)
