@@ -10,6 +10,8 @@
 
 *Le tout doit être réalisé en équipe de 4 personnes maximum.*
 
+> **Rappel – travail d’équipe :** le projet doit réellement être fait en équipe. N’inscrivez sur le travail que le nom des membres qui y ont participé. Inscrire le nom d’une personne qui n’a pas contribué au travail constitue du plagiat.
+
 ## Mise en contexte
 
 ![Une image contenant sapin, arbre, décoration de Noël, intérieur](images/figure-1.png)
@@ -92,6 +94,8 @@ Chaque équipe fabrique le sapin qu’elle veut ; aucune impression 3D n’est e
 Pour garder les choses simples, vous pouvez par exemple prendre une boîte de carton vide et coller la bande de DEL sur sa structure. Un concours du plus beau sapin, voté par les étudiants de troisième année, récompensera le plus réussi (voir la section Points bonis).
 
 ## Points bonis – installation et Capture de sapin (CTF)
+
+> **Mise à jour du 16 décembre :** en raison d’un retard dans la livraison et l’installation des sapins, le lancement du volet cybersécurité (CTF) est repoussé au **jeudi 17 décembre à 8 h**. Seules les équipes dont le sapin est **installé et fonctionnel** à ce moment pourront participer aux points bonis.
 
 Ces points bonis s’ajoutent par-dessus la note du projet (qui compte pour 10 % de la session) et offrent une occasion de remonter votre résultat dans le cours. L’installation et la démonstration fonctionnelle de votre propre sapin rapportent **5 points bonis**. Le choix du sapin est laissé à l’équipe ; le plus beau sapin, élu par vote des étudiants de troisième année, rapporte **5 points bonis** supplémentaires.
 
